@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 
 set -u
@@ -27,7 +28,12 @@ if ! INSTALLED_BUILD_ID="$(steam-buildid 2>/dev/null)"; then
     exit 1
 fi
 
-if [[ "${INSTALLED_BUILD_ID}" == "${CURRENT_BUILD_ID}" ]]; then
+if [[ ! "${INSTALLED_BUILD_ID}" =~ ^[0-9]+$ ]]; then
+    printf 'false\n'
+    exit 1
+fi
+
+if [[ "${INSTALLED_BUILD_ID}" != "${CURRENT_BUILD_ID}" ]]; then
     printf 'true\n'
     exit 0
 fi
