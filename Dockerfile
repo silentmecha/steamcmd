@@ -43,6 +43,8 @@ RUN set -x \
         tzdata \
         rename \
         gettext-base \
+        gettext-base \
+        unzip \
     && apt-get autoremove -y \
     && rm -rf /var/lib/apt/lists/*
 
